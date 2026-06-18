@@ -638,11 +638,19 @@ header.nav { display: block; }
   flex-direction: column;
 }
 
+.feature-carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  height: 350px; /* JS will update this exactly */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+  padding-top: 8px; /* space for hover shadow */
+  margin-top: -8px;
+}
+
 .feature-list {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
   gap: 12px;
 }
 
@@ -650,11 +658,11 @@ header.nav { display: block; }
   position: relative;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 12px;
+  gap: 16px;
   align-items: center;
-  padding: 13px 16px;
+  padding: 24px 24px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 20px;
   background: rgba(255,255,255,0.85);
   cursor: pointer;
   transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -704,14 +712,14 @@ header.nav { display: block; }
 }
 
 .feature-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
   background: linear-gradient(145deg, rgba(255,255,255,0.72), rgba(238,233,255,1));
   color: var(--purple);
-  font-size: 17px;
+  font-size: 20px;
   box-shadow: inset 0 0 0 1px rgba(109, 78, 247, 0.06);
   transition: all 300ms ease;
   position: relative;
@@ -1170,7 +1178,8 @@ header.nav { display: block; }
             </div>
             <div class="features-layout">
               <div class="features-left">
-                <div class="feature-list">
+                <div class="feature-carousel-viewport">
+                  <div class="feature-list" id="listStudents">
                   <div class="feature-item active" data-feature="0">
                     <div class="feature-icon"><i class="fa-solid fa-compass"></i></div>
                     <div class="feature-text">
@@ -1220,6 +1229,7 @@ header.nav { display: block; }
 
                   </div>
                 </div>
+                </div>
               </div>
               <div class="features-right">
                 <div class="image-showcase">
@@ -1254,7 +1264,8 @@ header.nav { display: block; }
             </div>
             <div class="features-layout">
               <div class="features-left">
-                <div class="feature-list">
+                <div class="feature-carousel-viewport">
+                  <div class="feature-list" id="listCounselors">
                   <div class="feature-item active" data-feature="0">
                     <div class="feature-icon"><i class="fa-solid fa-chart-column"></i></div>
                     <div class="feature-text">
@@ -1304,6 +1315,7 @@ header.nav { display: block; }
 
                   </div>
                 </div>
+                </div>
               </div>
               <div class="features-right">
                 <div class="image-showcase">
@@ -1337,7 +1349,8 @@ header.nav { display: block; }
             </div>
             <div class="features-layout">
               <div class="features-left">
-                <div class="feature-list">
+                <div class="feature-carousel-viewport">
+                  <div class="feature-list" id="listSchools">
                   <div class="feature-item active" data-feature="0">
                     <div class="feature-icon"><i class="fa-solid fa-building-columns"></i></div>
                     <div class="feature-text">
@@ -1386,6 +1399,7 @@ header.nav { display: block; }
                     </div>
 
                   </div>
+                </div>
                 </div>
               </div>
               <div class="features-right">
@@ -1488,8 +1502,12 @@ header.nav { display: block; }
         // Update panels
         panels.forEach((p) => {
           p.classList.remove("active");
+          if (p.stopRotate) p.stopRotate(); // Stop rotation for inactive tabs
+          
           if (p.dataset.panel === tab) {
             p.classList.add("active");
+            if (p.startRotate) p.startRotate(); // Start rotation for active tab
+            
             // Re-trigger stagger animation
             const items = p.querySelectorAll(".feature-item");
             items.forEach((item) => {
@@ -1509,45 +1527,91 @@ header.nav { display: block; }
       });
     });
 
-    /* ── Feature hover → image + badge change ── */
+    /* ── Vertical Carousel & Feature hover → image + badge change ── */
     panels.forEach((panel) => {
       const tab = panel.dataset.panel;
-      const items = panel.querySelectorAll(".feature-item");
+      const list = panel.querySelector(".feature-list");
+      const originalItems = Array.from(panel.querySelectorAll(".feature-item"));
+      
+      // Duplicate items to create safe infinite scroll window (x3 total)
+      originalItems.forEach(item => {
+        const clone = item.cloneNode(true);
+        clone.classList.remove("active");
+        list.appendChild(clone);
+      });
+      originalItems.forEach(item => {
+        const clone = item.cloneNode(true);
+        clone.classList.remove("active");
+        list.appendChild(clone);
+      });
+
+      const allItems = Array.from(panel.querySelectorAll(".feature-item"));
       const images = panel.querySelectorAll(".showcase-img");
       const label = panel.querySelector(".image-label");
       const labelIcon = label ? label.querySelector(".image-label-icon i") : null;
       const labelText = label ? label.querySelector(".image-label-text") : null;
       const badges = panel.querySelectorAll(".float-badge");
       const data = featureData[tab];
+      const viewport = panel.querySelector(".feature-carousel-viewport");
 
-      function activateFeature(index) {
-        // Update active feature
-        items.forEach((item) => item.classList.remove("active"));
-        items[index].classList.add("active");
+      const totalOriginal = originalItems.length; // 6
+      let currentIndex = totalOriginal - 1; // start at 5, so middle is 6 (index 0)
+      let rotationInterval;
+
+      function shiftCarousel(index, smooth = true) {
+        list.style.transition = smooth ? "transform 900ms ease-in-out" : "none";
+        if (allItems[index]) {
+          list.style.transform = `translateY(-${allItems[index].offsetTop}px)`;
+        }
+      }
+
+      function updateViewportHeight() {
+        let maxH = 0;
+        for (let i = 0; i < allItems.length - 2; i++) {
+          if (allItems[i] && allItems[i+2]) {
+            const h = allItems[i+2].offsetTop + allItems[i+2].offsetHeight - allItems[i].offsetTop;
+            if (h > maxH) maxH = h;
+          }
+        }
+        if (viewport && maxH > 0) viewport.style.height = `${maxH}px`;
+      }
+
+      // Initial viewport setup
+      setTimeout(updateViewportHeight, 100);
+      window.addEventListener("resize", updateViewportHeight);
+
+      function activateFeature(index, initial = false) {
+        currentIndex = index;
+        const middleIndex = currentIndex + 1;
+        
+        // Update active class for center item
+        allItems.forEach((item) => item.classList.remove("active"));
+        if (allItems[middleIndex]) allItems[middleIndex].classList.add("active");
+
+        const realIndex = middleIndex % totalOriginal;
 
         // Update images
         images.forEach((img) => img.classList.remove("active"));
-        if (images[index]) images[index].classList.add("active");
+        if (images[realIndex]) images[realIndex].classList.add("active");
 
         // Update label
-        if (label && data && data[index]) {
+        if (label && data && data[realIndex]) {
           label.classList.remove("visible");
           setTimeout(() => {
-            if (labelIcon) labelIcon.className = data[index].icon;
-            if (labelText) labelText.textContent = data[index].label;
+            if (labelIcon) labelIcon.className = data[realIndex].icon;
+            if (labelText) labelText.textContent = data[realIndex].label;
             label.classList.add("visible");
           }, 150);
         }
 
-        // Update floating badges dynamically
-        if (data && data[index] && data[index].badges) {
-          const badgeData = data[index].badges;
+        // Update floating badges
+        if (data && data[realIndex] && data[realIndex].badges) {
+          const badgeData = data[realIndex].badges;
           badges.forEach((badge) => {
-            const pos = badge.dataset.badge; // tl, tr, bl
+            const pos = badge.dataset.badge;
             if (badgeData[pos]) {
               const iconEl = badge.querySelector("i");
               const textEl = badge.querySelector(".badge-text");
-              // Quick fade-out / swap / fade-in
               badge.style.opacity = "0";
               badge.style.transform = "translateY(4px)";
               setTimeout(() => {
@@ -1559,12 +1623,70 @@ header.nav { display: block; }
             }
           });
         }
+
+        shiftCarousel(currentIndex, !initial);
+
+        // Infinite loop snap
+        if (currentIndex >= (totalOriginal * 2) - 1) {
+          setTimeout(() => {
+            if (currentIndex >= (totalOriginal * 2) - 1) {
+              currentIndex = totalOriginal - 1; // snap back to first set
+              
+              // Silently update active class to equivalent item to prevent highlight bug
+              allItems.forEach((item) => item.classList.remove("active"));
+              if (allItems[currentIndex + 1]) allItems[currentIndex + 1].classList.add("active");
+              
+              shiftCarousel(currentIndex, false);
+            }
+          }, 900); // match transition ms
+        }
       }
 
-      items.forEach((item, i) => {
-        item.addEventListener("mouseenter", () => activateFeature(i));
-        item.addEventListener("click", () => activateFeature(i));
+      function nextFeature() {
+        activateFeature(currentIndex + 1);
+      }
+
+      function startAutoRotate() {
+        if (rotationInterval) clearInterval(rotationInterval);
+        rotationInterval = setInterval(nextFeature, 2400);
+      }
+
+      function stopAutoRotate() {
+        if (rotationInterval) clearInterval(rotationInterval);
+      }
+
+      // Interaction listeners
+      allItems.forEach((item, i) => {
+        item.addEventListener("mouseenter", () => {
+          stopAutoRotate();
+        });
+        item.addEventListener("click", () => {
+          stopAutoRotate();
+          let newIndex = i - 1;
+          if (newIndex < 0) newIndex += totalOriginal;
+          activateFeature(newIndex);
+        });
       });
+
+      if (viewport) {
+         viewport.addEventListener("mouseenter", stopAutoRotate);
+         viewport.addEventListener("mouseleave", () => {
+             // only restart if this panel is currently active
+             if (panel.classList.contains("active")) {
+                 startAutoRotate();
+             }
+         });
+      }
+
+      // Attach control methods to the panel DOM element so we can trigger them on tab switch
+      panel.startRotate = startAutoRotate;
+      panel.stopRotate = stopAutoRotate;
+
+      // Start initially
+      activateFeature(currentIndex, true);
+      if (panel.classList.contains("active")) {
+        startAutoRotate();
+      }
     });
 
     /* ── Scroll-reveal animations ── */

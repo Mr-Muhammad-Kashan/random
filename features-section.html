@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DreamCollege.ai — Unique features for Students, Counselors, and Schools. Explore how our Human + AI platform delivers personalized college guidance at scale." />
+  <title>DreamCollege.ai — Features for Everyone</title>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<style>
+/* ======================================================================
+   DreamCollege.ai — Features Section (Standalone)
+   Theme-matched to the main redesign 2.0 stylesheet
+   ====================================================================== */
+
+:root {
+  --purple: #6D4EF7;
+  --purple-dark: #4F33D4;
+  --purple-soft: #EEE9FF;
+  --purple-pale: #F6F2FF;
+  --lavender: #F5F2FF;
+  --lavender-2: #FBFAFF;
+  --navy: #1A0063;
+  --ink: #252139;
+  --text: #5B586F;
+  --muted: #858096;
+  --line: #E7E1F7;
+  --white: #FFFFFF;
+  --green: #1E8E5A;
+  --amber: #E8923B;
+  --pink: #F0719C;
+  --blue: #5B8DEF;
+  --shadow: 0 24px 70px -42px rgba(45, 30, 110, 0.62);
+  --shadow-soft: 0 14px 38px -28px rgba(45, 30, 110, 0.48);
+  --max: 1180px;
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+img, svg { vertical-align: middle; }
+ul, ol { padding-left: 0; list-style: none; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
+
+.wrap {
+  width: min(var(--max), calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 180ms ease;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--purple);
+  color: var(--white);
+  box-shadow: 0 18px 36px -22px rgba(109, 78, 247, 0.9);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: var(--purple-dark);
+  color: var(--white);
+}
+.btn-secondary {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.78);
+  color: var(--navy);
+}
+.btn-secondary:hover {
+  border-color: rgba(109, 78, 247, 0.38);
+  color: var(--purple);
+  transform: translateY(-2px);
+}
+
+/* ── NAV (exact replica) ── */
+header.nav { display: block; }
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(231, 225, 247, 0.86);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+}
+.nav-inner {
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  color: var(--navy);
+  font-size: 21px;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.logo-img { height: 38px; width: auto; display: block; }
+.nav .logo-img { height: 40px; }
+.logo:hover .logo-img { opacity: 0.88; transition: opacity 160ms ease; }
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 800;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 10px;
+  box-shadow: 0 10px 30px -22px rgba(45, 30, 110, 0.5);
+  white-space: nowrap;
+}
+.menu > a, .menu .nav-dd-toggle {
+  padding: 8px 13px;
+  border-radius: 999px;
+  transition: 160ms ease;
+  white-space: nowrap;
+}
+.menu > a:hover, .menu > a.active {
+  color: var(--purple);
+  background: var(--purple-soft);
+}
+
+/* nav dropdowns */
+.nav-dd { position: relative; }
+.nav-dd-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 800;
+  font-family: inherit;
+  padding: 0;
+  transition: 160ms ease;
+}
+.nav-dd-toggle:hover, .nav-dd:hover .nav-dd-toggle { color: var(--purple); }
+.nav-dd .caret { font-size: 10px; transition: transform 180ms ease; }
+.nav-dd:hover .caret { transform: rotate(180deg); }
+.nav-dd-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  min-width: 210px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -28px rgba(45, 30, 110, 0.5);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+  z-index: 50;
+}
+.nav-dd::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+.nav-dd:hover .nav-dd-menu, .nav-dd:focus-within .nav-dd-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.nav-dd-menu a {
+  display: block;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+.nav-dd-menu a:hover {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.menu .nav-dd-toggle:hover, .menu .nav-dd:hover .nav-dd-toggle {
+  background: var(--purple-soft);
+}
+
+.lang-dd { position: relative; }
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  font-family: inherit;
+  padding: 8px 12px;
+  transition: 160ms ease;
+}
+.lang-toggle:hover { border-color: rgba(109,78,247,0.4); color: var(--purple); }
+.lang-toggle .flag { font-size: 17px; line-height: 1; }
+.lang-toggle .caret { font-size: 10px; transition: transform 180ms ease; }
+.lang-dd:hover .caret, .lang-dd:focus-within .caret { transform: rotate(180deg); }
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 168px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -28px rgba(45, 30, 110, 0.5);
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+  z-index: 60;
+}
+.lang-dd::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+.lang-dd:hover .lang-menu, .lang-dd:focus-within .lang-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.lang-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  background: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  text-align: left;
+  transition: background 140ms ease, color 140ms ease;
+}
+.lang-menu button:hover { background: var(--purple-soft); color: var(--purple); }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-actions .btn {
+  min-height: 42px;
+  padding: 11px 18px;
+  font-size: 14px;
+}
+
+.mobile-menu {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.menu-aud .aud-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--purple);
+  margin-right: 4px;
+}
+
+/* ── MOBILE NAV DRAWER ── */
+.mobile-nav-overlay {
+  position: fixed; inset: 0;
+  background: rgba(26, 0, 99, 0.42);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 250ms ease;
+  z-index: 200;
+}
+.mobile-nav-overlay.open { opacity: 1; }
+.mobile-nav {
+  position: fixed; top: 0; right: 0;
+  height: 100%; width: min(84vw, 340px);
+  background: #fff;
+  box-shadow: -24px 0 70px -34px rgba(45, 30, 110, 0.6);
+  transform: translateX(105%);
+  transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 201;
+  display: flex; flex-direction: column;
+  padding: 20px 20px 26px;
+}
+.mobile-nav.open { transform: translateX(0); }
+.mobile-nav-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;
+}
+.mobile-nav-close {
+  flex: 0 0 auto; width: 42px; height: 42px;
+  border: 1px solid var(--line); border-radius: 13px;
+  background: #fff; color: var(--navy); font-size: 18px; cursor: pointer;
+  transition: 160ms ease;
+}
+.mobile-nav-close:hover { border-color: rgba(109, 78, 247, 0.4); color: var(--purple); }
+.mobile-nav-links { display: flex; flex-direction: column; gap: 4px; }
+.mobile-nav-links a {
+  padding: 13px 14px; border-radius: 12px; color: var(--navy);
+  font-size: 16px; font-weight: 800;
+  transition: background 140ms ease, color 140ms ease;
+}
+.mobile-nav-links a:hover { background: var(--purple-soft); color: var(--purple); }
+.mobile-nav-actions {
+  margin-top: auto; display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line);
+}
+.mobile-nav-actions .btn { width: 100%; }
+
+/* ===================================================================
+   FEATURES SECTION — The main showcase
+   =================================================================== */
+
+.features-section {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0 120px;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(109,78,247,0.08), transparent 35%),
+    radial-gradient(circle at 85% 100%, rgba(240,113,156,0.06), transparent 30%),
+    linear-gradient(180deg, #fff 0%, #FBFAFF 40%, #F5F2FF 100%);
+}
+
+/* subtle grid overlay */
+.features-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(109,78,247,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109,78,247,0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+  pointer-events: none;
+}
+
+/* animated glow orbs */
+.features-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-1 {
+  width: 400px; height: 400px;
+  background: rgba(109, 78, 247, 0.15);
+  top: -100px; right: -60px;
+  animation: glowFloat 8s ease-in-out infinite;
+}
+.glow-2 {
+  width: 300px; height: 300px;
+  background: rgba(240, 113, 156, 0.12);
+  bottom: -80px; left: -40px;
+  animation: glowFloat 10s ease-in-out infinite reverse;
+}
+.glow-3 {
+  width: 250px; height: 250px;
+  background: rgba(91, 141, 239, 0.10);
+  top: 40%; left: 50%;
+  animation: glowFloat 12s ease-in-out infinite 2s;
+}
+
+@keyframes glowFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.1); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+/* ── Section header ── */
+.features-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 56px;
+  position: relative;
+  z-index: 1;
+}
+
+.features-header .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+.features-header .eyebrow::before,
+.features-header .eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.features-header h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--navy);
+  font-size: clamp(36px, 4.3vw, 58px);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.features-header p {
+  max-width: 700px;
+  margin: 18px auto 0;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.accent-word {
+  display: inline-block;
+  font-style: normal;
+  background: linear-gradient(90deg, #F26B4E 0%, #EA4D7B 28%, #CA47C3 56%, #8A4FEF 78%, #5A82FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Tab Bar ── */
+.audience-tabs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 60px;
+}
+
+.audience-tabs-inner {
+  display: flex;
+  background: rgba(255,255,255,0.8);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 10px 30px -22px rgba(45, 30, 110, 0.4);
+  backdrop-filter: blur(12px);
+}
+
+.tab-btn {
+  position: relative;
+  padding: 14px 36px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: all 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.tab-btn i {
+  font-size: 15px;
+  transition: transform 280ms ease;
+}
+
+.tab-btn:hover {
+  color: var(--purple);
+  background: rgba(238, 233, 255, 0.5);
+}
+
+.tab-btn.active {
+  color: var(--white);
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  box-shadow: 0 12px 28px -12px rgba(109, 78, 247, 0.7);
+}
+
+.tab-btn.active i {
+  transform: scale(1.15);
+}
+
+/* Active tab underline accent */
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.5), rgba(255,255,255,0.9));
+}
+
+/* ── Tab Content ── */
+.tab-content-wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+}
+
+.tab-panel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(15px);
+  transition: opacity 500ms ease, transform 500ms ease, visibility 500ms;
+}
+
+.tab-panel.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity 500ms ease 100ms, transform 500ms ease 100ms, visibility 0s 100ms;
+}
+
+/* ── Heading ── */
+.features-heading {
+  margin-bottom: 32px;
+  max-width: 50%;
+  padding-right: 40px;
+}
+
+.features-heading h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--navy);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.features-heading p {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* ── Two-column layout (features left, image right) ── */
+.features-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: stretch;
+}
+
+/* ── Left side: Feature items ── */
+.features-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 12px;
+}
+
+.feature-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.85);
+  cursor: pointer;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+/* Hover/active shimmer */
+.feature-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(109,78,247,0.04), rgba(109,78,247,0.00));
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.feature-item:hover,
+.feature-item.active {
+  border-color: rgba(109, 78, 247, 0.42);
+  box-shadow: var(--shadow-soft);
+  transform: translateX(6px);
+  background: rgba(255,255,255,0.98);
+}
+
+.feature-item:hover::before,
+.feature-item.active::before {
+  opacity: 1;
+}
+
+/* left accent bar on active */
+.feature-item.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--purple), #9B7BFF);
+  animation: accentSlideIn 300ms ease forwards;
+}
+
+@keyframes accentSlideIn {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgba(255,255,255,0.72), rgba(238,233,255,1));
+  color: var(--purple);
+  font-size: 17px;
+  box-shadow: inset 0 0 0 1px rgba(109, 78, 247, 0.06);
+  transition: all 300ms ease;
+  position: relative;
+  z-index: 1;
+}
+
+.feature-item:hover .feature-icon,
+.feature-item.active .feature-icon {
+  background: linear-gradient(135deg, var(--purple), #9B7BFF);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px rgba(109, 78, 247, 0.6);
+  transform: scale(1.08);
+}
+
+.feature-text {
+  position: relative;
+  z-index: 1;
+}
+
+.feature-text b {
+  display: block;
+  color: var(--navy);
+  font-size: 14.5px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 2px;
+  transition: color 200ms ease;
+}
+
+.feature-item:hover .feature-text b,
+.feature-item.active .feature-text b {
+  color: var(--purple);
+}
+
+.feature-text span {
+  display: block;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0.82;
+}
+
+
+/* ── Right side: Dynamic image ── */
+.features-right {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding-top: 0;
+  height: 100%;
+}
+
+.image-showcase {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.showcase-frame {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+  transform: translateZ(0);
+}
+
+/* floating effect for frame */
+.showcase-frame {
+  animation: imageFloat 6s ease-in-out infinite;
+}
+
+@keyframes imageFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(0.5deg); }
+  50% { transform: translateY(-3px) rotate(0deg); }
+  75% { transform: translateY(-10px) rotate(-0.5deg); }
+}
+
+.showcase-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1),
+              transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.showcase-img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* image overlay gradient */
+.showcase-frame::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(26,0,99,0.20), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Feature label badge on image */
+.image-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(231, 225, 247, 0.5);
+  box-shadow: 0 10px 30px -15px rgba(45, 30, 110, 0.4);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1) 100ms;
+}
+
+.image-label.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.image-label-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--purple), #9B7BFF);
+  color: #fff;
+  font-size: 16px;
+  flex: 0 0 auto;
+}
+
+.image-label-text {
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* ── Floating decorative elements around image ── */
+.float-badge {
+  position: absolute;
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  z-index: 3;
+  animation: badgeFloat 5s ease-in-out infinite;
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.float-badge .badge-text {
+  transition: opacity 200ms ease;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.float-badge i {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  transition: background 250ms ease, color 250ms ease;
+}
+
+.float-badge.badge-purple i { background: var(--purple-soft); color: var(--purple); }
+.float-badge.badge-green i { background: #E4F4EC; color: var(--green); }
+.float-badge.badge-pink i { background: #FDEEF3; color: var(--pink); }
+.float-badge.badge-blue i { background: #EBF2FF; color: var(--blue); }
+
+.badge-tl { top: -10px; left: -20px; animation-delay: 0s; }
+.badge-tr { top: 30px; right: -30px; animation-delay: 1.5s; }
+.badge-bl { bottom: 70px; left: -30px; animation-delay: 3s; }
+
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ── Particle dots floating ── */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--purple);
+  opacity: 0.15;
+}
+
+.particle:nth-child(1) { top: 10%; left: 5%; animation: particleDrift 10s linear infinite; }
+.particle:nth-child(2) { top: 25%; right: 8%; animation: particleDrift 12s linear infinite 2s; width: 4px; height: 4px; }
+.particle:nth-child(3) { bottom: 20%; left: 12%; animation: particleDrift 8s linear infinite 4s; width: 8px; height: 8px; opacity: 0.1; }
+.particle:nth-child(4) { top: 60%; right: 15%; animation: particleDrift 15s linear infinite 1s; width: 5px; height: 5px; }
+.particle:nth-child(5) { bottom: 10%; right: 5%; animation: particleDrift 11s linear infinite 3s; }
+
+@keyframes particleDrift {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0.15; }
+  25% { transform: translate(15px, -20px) rotate(90deg); opacity: 0.25; }
+  50% { transform: translate(-10px, -35px) rotate(180deg); opacity: 0.1; }
+  75% { transform: translate(20px, -15px) rotate(270deg); opacity: 0.2; }
+  100% { transform: translate(0, 0) rotate(360deg); opacity: 0.15; }
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Feature items staggered reveal */
+.feature-item {
+  opacity: 0;
+  transform: translateY(12px) translateX(-8px);
+  transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-panel.active .feature-item {
+  opacity: 1;
+  transform: translateY(0) translateX(0);
+}
+
+.tab-panel.active .feature-item:nth-child(1) { transition-delay: 80ms; }
+.tab-panel.active .feature-item:nth-child(2) { transition-delay: 140ms; }
+.tab-panel.active .feature-item:nth-child(3) { transition-delay: 200ms; }
+.tab-panel.active .feature-item:nth-child(4) { transition-delay: 260ms; }
+.tab-panel.active .feature-item:nth-child(5) { transition-delay: 320ms; }
+.tab-panel.active .feature-item:nth-child(6) { transition-delay: 380ms; }
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .features-heading {
+    max-width: 100%;
+    padding-right: 0;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .features-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .features-right {
+    position: relative;
+    top: 0;
+    order: -1;
+  }
+  .image-showcase { max-width: 460px; margin: 0 auto; height: 420px; }
+  .showcase-frame { height: 100%; flex: none; }
+}
+
+@media (max-width: 820px) {
+  .wrap { width: min(100% - 30px, var(--max)); }
+  .menu, .nav-actions { display: none; }
+  .mobile-menu { display: grid; place-items: center; }
+  .features-section { padding: 70px 0 80px; }
+  .features-header h2 { font-size: 34px; }
+  .tab-btn { padding: 12px 20px; font-size: 14px; }
+  .image-showcase { height: 350px; }
+}
+
+@media (max-width: 520px) {
+  .audience-tabs-inner {
+    flex-direction: column;
+    border-radius: 20px;
+    width: 100%;
+  }
+  .tab-btn { justify-content: center; }
+  .features-section { padding: 50px 0 60px; }
+  .features-header h2 { font-size: 28px; }
+  .float-badge { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+  <!-- ═══════════════════════════════════════════════════════════════
+       TOP NAV BAR (exact replica from main site)
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#" aria-label="DreamCollege.ai home">
+        <img src="assets/dc-logo-color.png" alt="DreamCollege.ai" class="logo-img" width="190" height="38">
+      </a>
+
+      <nav class="menu" aria-label="Primary navigation">
+        <a class="active" href="#schools">School</a>
+        <a class="menu-aud" href="#counselors"><span class="aud-dot"></span>For Counselors</a>
+        <a class="menu-aud" href="#students"><span class="aud-dot"></span>For Students</a>
+        <div class="nav-dd">
+          <button class="nav-dd-toggle" type="button" aria-haspopup="true" aria-expanded="false">Company <span class="caret">▾</span></button>
+          <div class="nav-dd-menu">
+            <a href="#about">About Us</a>
+            <a href="#partners">Our Partners</a>
+            <a href="#awards">Awards</a>
+            <a href="#press">Press &amp; News</a>
+            <a href="#careers">Careers</a>
+            <a href="#interns">2026 Summer Interns</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+        <div class="nav-dd">
+          <button class="nav-dd-toggle" type="button" aria-haspopup="true" aria-expanded="false">Resources <span class="caret">▾</span></button>
+          <div class="nav-dd-menu">
+            <a href="#tour">Guided Tour</a>
+            <a href="#blog">Blog</a>
+            <a href="#cases">Case Studies</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#events">Events</a>
+            <a href="#faqs">FAQs</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-dd">
+          <button class="lang-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Select language">
+            <span class="flag">🇺🇸</span> EN <span class="caret">▾</span>
+          </button>
+          <div class="lang-menu" role="menu">
+            <button type="button" role="menuitem"><span class="flag">🇺🇸</span> English</button>
+            <button type="button" role="menuitem"><span class="flag">🇨🇳</span> 中文</button>
+          </div>
+        </div>
+        <a href="/login" class="btn btn-secondary">Student Login</a>
+        <a href="https://calendly.com/julialiang2015/book-a-demo-with-julia" class="btn btn-primary">Book Demo</a>
+      </div>
+
+      <button class="mobile-menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile navigation drawer -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay" hidden></div>
+  <aside class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-nav-head">
+      <img src="assets/dc-logo-color.png" alt="DreamCollege.ai" class="logo-img" width="170" height="34">
+      <button class="mobile-nav-close" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Mobile primary navigation">
+      <a href="#schools">School</a>
+      <a href="#counselors">For Counselors</a>
+      <a href="#students">For Students</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="mobile-nav-actions">
+      <a href="/login" class="btn btn-secondary">Student Login</a>
+      <a href="https://calendly.com/julialiang2015/book-a-demo-with-julia" class="btn btn-primary">Book Demo</a>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FEATURES SECTION — Students · Counselors · Schools
+       ═══════════════════════════════════════════════════════════════ -->
+  <main>
+    <section class="features-section" id="features">
+      <!-- Ambient glow orbs -->
+      <div class="features-glow glow-1" aria-hidden="true"></div>
+      <div class="features-glow glow-2" aria-hidden="true"></div>
+      <div class="features-glow glow-3" aria-hidden="true"></div>
+
+      <!-- Floating particles -->
+      <div class="particles" aria-hidden="true">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+
+      <div class="wrap">
+        <!-- Section Header -->
+        <div class="features-header reveal">
+          <span class="eyebrow">Built for Everyone</span>
+          <h2>Unique features for <span class="accent-word">students</span> and <span class="accent-word">staff</span> alike</h2>
+          <p>Explore how DreamCollege.ai empowers every stakeholder with AI-powered tools and counselor-led guidance.</p>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="audience-tabs reveal" id="audienceTabs">
+          <div class="audience-tabs-inner">
+            <button class="tab-btn active" data-tab="students" id="tabStudents">
+              <i class="fa-solid fa-graduation-cap"></i> For Students
+            </button>
+            <button class="tab-btn" data-tab="counselors" id="tabCounselors">
+              <i class="fa-solid fa-user-tie"></i> For Counselors
+            </button>
+            <button class="tab-btn" data-tab="schools" id="tabSchools">
+              <i class="fa-solid fa-school"></i> For Schools
+            </button>
+          </div>
+        </div>
+
+        <!-- ── TAB: STUDENTS ── -->
+        <div class="tab-content-wrap">
+          <div class="tab-panel active" data-panel="students" id="panelStudents">
+            <div class="features-heading">
+              <h3>Personalized pathways to your <span class="accent-word">dream college</span></h3>
+              <p>AI-powered guidance that helps you discover careers, build plans, and find the right colleges — with your counselor in the loop.</p>
+            </div>
+            <div class="features-layout">
+              <div class="features-left">
+                <div class="feature-list">
+                  <div class="feature-item active" data-feature="0">
+                    <div class="feature-icon"><i class="fa-solid fa-compass"></i></div>
+                    <div class="feature-text">
+                      <b>Career Discovery Quiz</b>
+                      <span>Discover best-fit career tracks based on your strengths, interests, personality, and values.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="1">
+                    <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="feature-text">
+                      <b>Course & Activity Planning</b>
+                      <span>A personalized high-school roadmap connecting courses, activities, and milestones to your goals.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="2">
+                    <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                    <div class="feature-text">
+                      <b>Profile Assessment</b>
+                      <span>AI evaluation of your academic readiness, activities, strengths, gaps, and overall positioning.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="3">
+                    <div class="feature-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="feature-text">
+                      <b>Best-Fit Majors & Colleges</b>
+                      <span>Relevant majors with fit rationale, and a balanced college list with explainable admission analysis.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="4">
+                    <div class="feature-icon"><i class="fa-solid fa-award"></i></div>
+                    <div class="feature-text">
+                      <b>Scholarship Finder</b>
+                      <span>Personalized scholarship matches based on academics, interests, background, and family context.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="5">
+                    <div class="feature-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div class="feature-text">
+                      <b>AI Essay Writer & Review</b>
+                      <span>Get AI-assisted essay drafts, personalized prompts, and feedback to craft compelling applications.</span>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+              <div class="features-right">
+                <div class="image-showcase">
+                  <!-- Floating decorative badges -->
+                  <div class="float-badge badge-tl badge-purple" data-badge="tl"><i class="fa-solid fa-star"></i> <span class="badge-text">AI-Powered</span></div>
+                  <div class="float-badge badge-tr badge-green" data-badge="tr"><i class="fa-solid fa-check"></i> <span class="badge-text">Counselor Approved</span></div>
+                  <div class="float-badge badge-bl badge-pink" data-badge="bl"><i class="fa-solid fa-heart"></i> <span class="badge-text">Personalized</span></div>
+
+                  <div class="showcase-frame" id="studentShowcase">
+                    <img class="showcase-img active" data-index="0" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&h=450&fit=crop" alt="Students exploring careers">
+                    <img class="showcase-img" data-index="1" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=450&fit=crop" alt="Student course planning">
+                    <img class="showcase-img" data-index="2" src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=600&h=450&fit=crop" alt="Student profile assessment">
+                    <img class="showcase-img" data-index="3" src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&h=450&fit=crop" alt="College campus visit">
+                    <img class="showcase-img" data-index="4" src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600&h=450&fit=crop" alt="Scholarship achievement">
+                    <img class="showcase-img" data-index="5" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600&h=450&fit=crop" alt="Essay writing">
+
+                    <div class="image-label visible" id="studentLabel">
+                      <div class="image-label-icon"><i class="fa-solid fa-compass"></i></div>
+                      <div class="image-label-text">Career Discovery Quiz</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TAB: COUNSELORS ── -->
+          <div class="tab-panel" data-panel="counselors" id="panelCounselors">
+            <div class="features-heading">
+              <h3>Amplify your impact with <span class="accent-word">Human + AI</span></h3>
+              <p>AI handles research and analysis so you can focus on strategy, relationships, and guiding final decisions.</p>
+            </div>
+            <div class="features-layout">
+              <div class="features-left">
+                <div class="feature-list">
+                  <div class="feature-item active" data-feature="0">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-column"></i></div>
+                    <div class="feature-text">
+                      <b>Counselor Dashboard</b>
+                      <span>Track every student's progress, readiness, recommendations, and review status in one school-wide view.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="1">
+                    <div class="feature-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <div class="feature-text">
+                      <b>Review & Approve Recommendations</b>
+                      <span>Refine AI-generated college lists, majors, and plans before students see them — you're always in control.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="2">
+                    <div class="feature-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <div class="feature-text">
+                      <b>Recommendation Letter Assistance</b>
+                      <span>Organize student context and draft stronger recommendation letters — saving hours of writing time.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="3">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="feature-text">
+                      <b>Automated Research & Analysis</b>
+                      <span>AI automates college research, scholarship matching, and admission probability — freeing up your time.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="4">
+                    <div class="feature-icon"><i class="fa-solid fa-users-gear"></i></div>
+                    <div class="feature-text">
+                      <b>Scalable Support Without Burnout</b>
+                      <span>Deliver consistent guidance quality across hundreds of students without increasing your workload.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="5">
+                    <div class="feature-icon"><i class="fa-solid fa-handshake"></i></div>
+                    <div class="feature-text">
+                      <b>More Time for Meaningful Relationships</b>
+                      <span>Spend less time on admin work and more time on strategy, mentorship, and student relationships.</span>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+              <div class="features-right">
+                <div class="image-showcase">
+                  <div class="float-badge badge-tl badge-blue" data-badge="tl"><i class="fa-solid fa-shield-halved"></i> <span class="badge-text">Counselor-Led</span></div>
+                  <div class="float-badge badge-tr badge-purple" data-badge="tr"><i class="fa-solid fa-robot"></i> <span class="badge-text">AI-Assisted</span></div>
+                  <div class="float-badge badge-bl badge-green" data-badge="bl"><i class="fa-solid fa-clock"></i> <span class="badge-text">Save 8-12 hrs/week</span></div>
+
+                  <div class="showcase-frame" id="counselorShowcase">
+                    <img class="showcase-img active" data-index="0" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&h=450&fit=crop" alt="Counselor dashboard">
+                    <img class="showcase-img" data-index="1" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=450&fit=crop" alt="Counselor reviewing recommendations">
+                    <img class="showcase-img" data-index="2" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=450&fit=crop" alt="Writing recommendation letters">
+                    <img class="showcase-img" data-index="3" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=450&fit=crop" alt="Automated research and analysis">
+                    <img class="showcase-img" data-index="4" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=450&fit=crop" alt="Supporting many students">
+                    <img class="showcase-img" data-index="5" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&h=450&fit=crop" alt="Meaningful student relationships">
+
+                    <div class="image-label visible" id="counselorLabel">
+                      <div class="image-label-icon"><i class="fa-solid fa-chart-column"></i></div>
+                      <div class="image-label-text">Counselor Dashboard</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TAB: SCHOOLS ── -->
+          <div class="tab-panel" data-panel="schools" id="panelSchools">
+            <div class="features-heading">
+              <h3>Scale guidance with <span class="accent-word">school-wide</span> impact</h3>
+              <p>Deploy AI-powered counseling across your institution — boosting equity, outcomes, and efficiency without adding staff.</p>
+            </div>
+            <div class="features-layout">
+              <div class="features-left">
+                <div class="feature-list">
+                  <div class="feature-item active" data-feature="0">
+                    <div class="feature-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <div class="feature-text">
+                      <b>Equity at Scale</b>
+                      <span>Every student receives comprehensive, structured guidance — not only those who seek out counselor support first.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="1">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="feature-text">
+                      <b>Stronger College Placement Outcomes</b>
+                      <span>Higher rates of college application completion, more scholarship awards, and improved placements.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="2">
+                    <div class="feature-icon"><i class="fa-solid fa-gears"></i></div>
+                    <div class="feature-text">
+                      <b>Greater Efficiency Without Adding Staff</b>
+                      <span>Automate repetitive research and admin tasks, saving counselors an estimated 8-12 hours per week.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="3">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="feature-text">
+                      <b>FERPA-Aligned & Secure</b>
+                      <span>Enterprise-grade security, role-based access controls, and school-owned student data — always.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="4">
+                    <div class="feature-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="feature-text">
+                      <b>Enhanced Institutional Prestige</b>
+                      <span>Demonstrate leadership in modern, data-informed, student-centered college counseling.</span>
+                    </div>
+
+                  </div>
+                  <div class="feature-item" data-feature="5">
+                    <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="feature-text">
+                      <b>Unified Platform for All Stakeholders</b>
+                      <span>One platform for profiles, planning, feedback, and outcomes — reducing tool sprawl and admin overhead.</span>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+              <div class="features-right">
+                <div class="image-showcase">
+                  <div class="float-badge badge-tl badge-green" data-badge="tl"><i class="fa-solid fa-lock"></i> <span class="badge-text">FERPA-Aligned</span></div>
+                  <div class="float-badge badge-tr badge-purple" data-badge="tr"><i class="fa-solid fa-school"></i> <span class="badge-text">School-Wide</span></div>
+                  <div class="float-badge badge-bl badge-blue" data-badge="bl"><i class="fa-solid fa-chart-pie"></i> <span class="badge-text">Data-Driven</span></div>
+
+                  <div class="showcase-frame" id="schoolShowcase">
+                    <img class="showcase-img active" data-index="0" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&h=450&fit=crop" alt="Diverse students in school">
+                    <img class="showcase-img" data-index="1" src="https://images.unsplash.com/photo-1523050854058-8df90110c476?w=600&h=450&fit=crop" alt="College placement success">
+                    <img class="showcase-img" data-index="2" src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&h=450&fit=crop" alt="School efficiency">
+                    <img class="showcase-img" data-index="3" src="https://images.unsplash.com/photo-1563986768609-322da13575f2?w=600&h=450&fit=crop" alt="Data security">
+                    <img class="showcase-img" data-index="4" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&h=450&fit=crop" alt="School leadership">
+                    <img class="showcase-img" data-index="5" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=450&fit=crop" alt="Unified school platform">
+
+                    <div class="image-label visible" id="schoolLabel">
+                      <div class="image-label-icon"><i class="fa-solid fa-building-columns"></i></div>
+                      <div class="image-label-text">Equity at Scale</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /tab-content-wrap -->
+
+      </div><!-- /wrap -->
+    </section>
+  </main>
+
+  <!-- Bootstrap bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <script>
+  /* ======================================================================
+     DreamCollege.ai — Features Section Interactions
+     ====================================================================== */
+  (function () {
+    "use strict";
+
+    /* ── Feature data for label + badge updates ── */
+    const featureData = {
+      students: [
+        { icon: "fa-solid fa-compass", label: "Career Discovery Quiz",
+          badges: { tl: { icon: "fa-solid fa-star", text: "AI-Powered" }, tr: { icon: "fa-solid fa-brain", text: "Smart Matching" }, bl: { icon: "fa-solid fa-heart", text: "Personalized" } } },
+        { icon: "fa-solid fa-calendar-check", label: "Course & Activity Planning",
+          badges: { tl: { icon: "fa-solid fa-route", text: "Guided Path" }, tr: { icon: "fa-solid fa-check", text: "Milestone Tracking" }, bl: { icon: "fa-solid fa-bullseye", text: "Goal-Driven" } } },
+        { icon: "fa-solid fa-gauge-high", label: "Profile Assessment",
+          badges: { tl: { icon: "fa-solid fa-chart-bar", text: "Strengths Analysis" }, tr: { icon: "fa-solid fa-magnifying-glass", text: "Gap Detection" }, bl: { icon: "fa-solid fa-ranking-star", text: "AI Scored" } } },
+        { icon: "fa-solid fa-graduation-cap", label: "Best-Fit Majors & Colleges",
+          badges: { tl: { icon: "fa-solid fa-university", text: "500+ Colleges" }, tr: { icon: "fa-solid fa-check-double", text: "Fit Rationale" }, bl: { icon: "fa-solid fa-scale-balanced", text: "Balanced List" } } },
+        { icon: "fa-solid fa-award", label: "Scholarship Finder",
+          badges: { tl: { icon: "fa-solid fa-coins", text: "Financial Match" }, tr: { icon: "fa-solid fa-filter", text: "Auto-Filtered" }, bl: { icon: "fa-solid fa-dollar-sign", text: "Save Thousands" } } },
+        { icon: "fa-solid fa-pen-nib", label: "AI Essay Writer & Review",
+          badges: { tl: { icon: "fa-solid fa-wand-magic-sparkles", text: "AI-Drafted" }, tr: { icon: "fa-solid fa-spell-check", text: "Smart Feedback" }, bl: { icon: "fa-solid fa-feather-pointed", text: "Your Voice" } } },
+      ],
+      counselors: [
+        { icon: "fa-solid fa-chart-column", label: "Counselor Dashboard",
+          badges: { tl: { icon: "fa-solid fa-shield-halved", text: "Counselor-Led" }, tr: { icon: "fa-solid fa-table-columns", text: "School-Wide View" }, bl: { icon: "fa-solid fa-clock", text: "Real-Time" } } },
+        { icon: "fa-solid fa-clipboard-check", label: "Review & Approve Recommendations",
+          badges: { tl: { icon: "fa-solid fa-user-check", text: "Human Override" }, tr: { icon: "fa-solid fa-list-check", text: "Quality Control" }, bl: { icon: "fa-solid fa-thumbs-up", text: "You Decide" } } },
+        { icon: "fa-solid fa-envelope-open-text", label: "Recommendation Letter Assistance",
+          badges: { tl: { icon: "fa-solid fa-file-pen", text: "Draft Helper" }, tr: { icon: "fa-solid fa-clock-rotate-left", text: "Save Hours" }, bl: { icon: "fa-solid fa-pen-fancy", text: "Better Letters" } } },
+        { icon: "fa-solid fa-bolt", label: "Automated Research & Analysis",
+          badges: { tl: { icon: "fa-solid fa-robot", text: "AI-Assisted" }, tr: { icon: "fa-solid fa-magnifying-glass-chart", text: "Deep Insights" }, bl: { icon: "fa-solid fa-gauge-high", text: "10x Faster" } } },
+        { icon: "fa-solid fa-users-gear", label: "Scalable Support Without Burnout",
+          badges: { tl: { icon: "fa-solid fa-expand", text: "Scale Impact" }, tr: { icon: "fa-solid fa-heart-pulse", text: "No Burnout" }, bl: { icon: "fa-solid fa-users", text: "100s of Students" } } },
+        { icon: "fa-solid fa-handshake", label: "More Time for Relationships",
+          badges: { tl: { icon: "fa-solid fa-comments", text: "More Mentoring" }, tr: { icon: "fa-solid fa-people-arrows", text: "1:1 Focus" }, bl: { icon: "fa-solid fa-clock", text: "Save 8-12 hrs/week" } } },
+      ],
+      schools: [
+        { icon: "fa-solid fa-building-columns", label: "Equity at Scale",
+          badges: { tl: { icon: "fa-solid fa-scale-balanced", text: "Equal Access" }, tr: { icon: "fa-solid fa-users", text: "All Students" }, bl: { icon: "fa-solid fa-earth-americas", text: "Inclusive" } } },
+        { icon: "fa-solid fa-chart-line", label: "Stronger Placement Outcomes",
+          badges: { tl: { icon: "fa-solid fa-arrow-trend-up", text: "Higher Success" }, tr: { icon: "fa-solid fa-trophy", text: "Better Placements" }, bl: { icon: "fa-solid fa-chart-pie", text: "Measurable" } } },
+        { icon: "fa-solid fa-gears", label: "Greater Efficiency",
+          badges: { tl: { icon: "fa-solid fa-bolt", text: "Save Time" }, tr: { icon: "fa-solid fa-user-minus", text: "No Extra Staff" }, bl: { icon: "fa-solid fa-clock", text: "8-12 hrs/week" } } },
+        { icon: "fa-solid fa-shield-halved", label: "FERPA-Aligned & Secure",
+          badges: { tl: { icon: "fa-solid fa-lock", text: "FERPA-Aligned" }, tr: { icon: "fa-solid fa-key", text: "Role-Based Access" }, bl: { icon: "fa-solid fa-database", text: "School-Owned Data" } } },
+        { icon: "fa-solid fa-trophy", label: "Enhanced Institutional Prestige",
+          badges: { tl: { icon: "fa-solid fa-medal", text: "Leadership" }, tr: { icon: "fa-solid fa-school", text: "Modern Approach" }, bl: { icon: "fa-solid fa-star", text: "Stand Out" } } },
+        { icon: "fa-solid fa-layer-group", label: "Unified Platform",
+          badges: { tl: { icon: "fa-solid fa-grid-2", text: "All-In-One" }, tr: { icon: "fa-solid fa-arrow-right-arrow-left", text: "No Tool Sprawl" }, bl: { icon: "fa-solid fa-chart-pie", text: "Data-Driven" } } },
+      ],
+    };
+
+    /* ── Tab switching ── */
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+
+        // Update buttons
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        // Update panels
+        panels.forEach((p) => {
+          p.classList.remove("active");
+          if (p.dataset.panel === tab) {
+            p.classList.add("active");
+            // Re-trigger stagger animation
+            const items = p.querySelectorAll(".feature-item");
+            items.forEach((item) => {
+              item.style.opacity = "0";
+              item.style.transform = "translateY(12px) translateX(-8px)";
+            });
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                items.forEach((item) => {
+                  item.style.opacity = "";
+                  item.style.transform = "";
+                });
+              });
+            });
+          }
+        });
+      });
+    });
+
+    /* ── Feature hover → image + badge change ── */
+    panels.forEach((panel) => {
+      const tab = panel.dataset.panel;
+      const items = panel.querySelectorAll(".feature-item");
+      const images = panel.querySelectorAll(".showcase-img");
+      const label = panel.querySelector(".image-label");
+      const labelIcon = label ? label.querySelector(".image-label-icon i") : null;
+      const labelText = label ? label.querySelector(".image-label-text") : null;
+      const badges = panel.querySelectorAll(".float-badge");
+      const data = featureData[tab];
+
+      function activateFeature(index) {
+        // Update active feature
+        items.forEach((item) => item.classList.remove("active"));
+        items[index].classList.add("active");
+
+        // Update images
+        images.forEach((img) => img.classList.remove("active"));
+        if (images[index]) images[index].classList.add("active");
+
+        // Update label
+        if (label && data && data[index]) {
+          label.classList.remove("visible");
+          setTimeout(() => {
+            if (labelIcon) labelIcon.className = data[index].icon;
+            if (labelText) labelText.textContent = data[index].label;
+            label.classList.add("visible");
+          }, 150);
+        }
+
+        // Update floating badges dynamically
+        if (data && data[index] && data[index].badges) {
+          const badgeData = data[index].badges;
+          badges.forEach((badge) => {
+            const pos = badge.dataset.badge; // tl, tr, bl
+            if (badgeData[pos]) {
+              const iconEl = badge.querySelector("i");
+              const textEl = badge.querySelector(".badge-text");
+              // Quick fade-out / swap / fade-in
+              badge.style.opacity = "0";
+              badge.style.transform = "translateY(4px)";
+              setTimeout(() => {
+                if (iconEl) iconEl.className = badgeData[pos].icon;
+                if (textEl) textEl.textContent = badgeData[pos].text;
+                badge.style.opacity = "";
+                badge.style.transform = "";
+              }, 180);
+            }
+          });
+        }
+      }
+
+      items.forEach((item, i) => {
+        item.addEventListener("mouseenter", () => activateFeature(i));
+        item.addEventListener("click", () => activateFeature(i));
+      });
+    });
+
+    /* ── Scroll-reveal animations ── */
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("visible"));
+    }
+
+    /* ── Mobile navigation drawer ── */
+    const openBtn = document.querySelector(".mobile-menu");
+    const drawer = document.getElementById("mobileNav");
+    const overlay = document.getElementById("mobileNavOverlay");
+    const closeBtn = document.querySelector(".mobile-nav-close");
+
+    function setMenu(open) {
+      if (!drawer || !overlay) return;
+      drawer.classList.toggle("open", open);
+      overlay.classList.toggle("open", open);
+      overlay.hidden = !open;
+      drawer.setAttribute("aria-hidden", open ? "false" : "true");
+      if (openBtn) openBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    if (openBtn) openBtn.addEventListener("click", () => setMenu(true));
+    if (closeBtn) closeBtn.addEventListener("click", () => setMenu(false));
+    if (overlay) overlay.addEventListener("click", () => setMenu(false));
+    if (drawer) {
+      drawer.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => setMenu(false))
+      );
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setMenu(false);
+    });
+
+    /* ── Parallax glow orbs on mouse ── */
+    const section = document.querySelector(".features-section");
+    if (section) {
+      section.addEventListener("mousemove", (e) => {
+        const rect = section.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+
+        const glows = section.querySelectorAll(".features-glow");
+        glows.forEach((glow, i) => {
+          const factor = (i + 1) * 12;
+          glow.style.transform = `translate(${(x - 0.5) * factor}px, ${(y - 0.5) * factor}px)`;
+        });
+      });
+    }
+
+  })();
+  </script>
+</body>
+</html>
